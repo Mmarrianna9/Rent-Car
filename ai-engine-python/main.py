@@ -1,4 +1,7 @@
 import os
+import ssl
+import secrets
+import logging
 from fastapi import FastAPI, HTTPException, Header, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -18,15 +21,37 @@ app.add_middleware(
 )
 
 # 2. Configurazione Database
+db_host = os.environ["DB_HOST"].strip()
+is_tidb = db_host.lower().endswith(".tidbcloud.com")
+ca_file = ssl.get_default_verify_paths().cafile if is_tidb else "/etc/secrets/ca.pem"
+if not ca_file:
+    raise RuntimeError("Missing system CA bundle")
 db_config = {
-    "host": os.getenv("DB_HOST"),
+    "host": db_host,
     "user": os.getenv("DB_USER"),
     "password": os.getenv("DB_PASSWORD"),
     "database": os.getenv("DB_NAME"),
-    "port": int(os.getenv("DB_PORT", 17997)),
-    "ssl_ca": "/etc/secrets/ca.pem",
+    "port": int(os.getenv("DB_PORT", 4000 if is_tidb else 17997)),
+    "ssl_ca": ca_file,
+    "ssl_verify_identity": True,
+    "connection_timeout": 10,
     "ssl_verify_cert": True
 }
+
+@app.get("/health/db")
+def database_health():
+    try:
+        with mysql.connector.connect(**db_config) as connection:
+            with connection.cursor() as cur:
+                cur.execute("SELECT EXISTS(SELECT 1 FROM vehicle), EXISTS(SELECT 1 FROM users), EXISTS(SELECT 1 FROM reservation)")
+                ready = cur.fetchone()
+                if not ready or not ready[0]:
+                    raise RuntimeError("Empty fleet")
+        return {"status": "ok", "tidb": is_tidb}
+    except Exception as exc:
+        logging.error("Database check failed: %s (%s)", type(exc).__name__, getattr(exc, "errno", None))
+        raise HTTPException(status_code=503, detail="Database unavailable") from None
+
 
 class BookingRequest(BaseModel):
     vehicle_id: int
@@ -45,6 +70,7 @@ def get_localized_description(vehicle: dict, lang: str) -> str:
 
 @app.post("/ai/process-booking")
 def process_booking(req: BookingRequest, accept_language: Optional[str] = Header(None)):
+    cursor = None
     conn = None
     try:
         conn = mysql.connector.connect(**db_config)
@@ -87,7 +113,7 @@ def process_booking(req: BookingRequest, accept_language: Optional[str] = Header
         u_id = user_res['id'] if user_res else None
         
         if not u_id:
-            cursor.execute("INSERT INTO users (fullname, email, phone, password) VALUES (%s, %s, %s, 'elite_pass')", (req.customer_name, req.email, req.phone))
+            cursor.execute("INSERT INTO users (fullname, email, phone, password) VALUES (%s, %s, %s, %s)", (req.customer_name, req.email, req.phone, "!" + secrets.token_hex(32)))
             u_id = cursor.lastrowid
         
         # Calcolo prezzo e inserimento prenotazione
@@ -100,9 +126,13 @@ def process_booking(req: BookingRequest, accept_language: Optional[str] = Header
         conn.commit()
         return {"status": "success", "total_price": total_price}
         
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logging.error("Booking failed: %s (%s)", type(exc).__name__, getattr(exc, "errno", None))
+        raise HTTPException(status_code=500, detail="Prenotazione non riuscita") from None
     finally:
         if conn and conn.is_connected():
-            cursor.close()
+            if cursor is not None:
+                cursor.close()
             conn.close()
