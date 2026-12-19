@@ -1,0 +1,44 @@
+.rc-coast {
+  position: relative; isolation: isolate; display: grid; align-items: center;
+  min-height: max(34vw, 350px); background: #fff6ea; color: #0b1736;
+}
+.rc-coast-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2;
+  object-fit: cover; object-position: right center;
+}
+.rc-coast::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, #fff8edf0, #fff8edba 32%, transparent 53%);
+}
+.rc-coast-copy { margin-left: 6%; width: 43%; padding: 2rem 0; }
+.rc-coast-copy::before {
+  content: ""; display: block; width: 68px; height: 4px; background: #0055ff;
+  border-radius: 2px; margin-bottom: 1.4rem;
+}
+.rc-coast h1 {
+  font: 800 clamp(34px, 4.65vw, 92px)/1.04 "Segoe UI", sans-serif;
+  letter-spacing: -.045em; margin: 0; color: inherit;
+}
+.rc-coast:not(:lang(it)) h1 { font-size: clamp(30px, 3.85vw, 82px); }
+.rc-coast p { margin: 1.1rem 0 1.5rem; font-size: clamp(17px, 1.5vw, 26px); line-height: 1.45; }
+.rc-coast button {
+  display: inline-flex; align-items: center; gap: 12px; background: #004fe8;
+  color: white; border: 0; border-radius: 12px; padding: 15px 23px;
+  font-size: 17px; font-weight: 650; cursor: pointer;
+}
+.rc-coast button:hover { background: #0039b8; }
+@media (max-width: 1000px) {
+  .rc-coast { min-height: 0; }
+  .rc-coast-copy { padding: 24px 0; }
+  .rc-coast-copy::before { margin-bottom: 12px; }
+  .rc-coast p { margin: 12px 0 16px; }
+}
+@media (max-width: 850px) {
+  .rc-coast { display: flex; flex-direction: column; align-items: stretch; }
+  .rc-coast-copy { width: auto; margin: 0; padding: 36px 6% 14px; }
+  .rc-coast h1 { font-size: clamp(32px, 9.5vw, 54px); }
+  .rc-coast:not(:lang(it)) h1 { font-size: clamp(26px, 7.8vw, 48px); }
+  .rc-coast-photo { position: static; order: 2; height: 60vw; object-position: right bottom;
+    mask-image: linear-gradient(transparent, black 26%); }
+  .rc-coast::before { display: none; }
+}

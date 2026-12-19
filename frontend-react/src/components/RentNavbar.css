@@ -1,0 +1,248 @@
+/* =========================
+   NAVBAR
+========================= */
+
+.rent-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #e8edf5;
+  box-shadow: 0 3px 20px rgba(15, 23, 42, 0.04);
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+.rent-navbar-inner {
+  max-width: 1440px;
+  min-height: 82px;
+  margin: 0 auto;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  box-sizing: border-box;
+}
+
+.rent-navbar button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  color: #0b1736;
+  transition: all 0.25s ease;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.rent-brand {
+  padding: 0;
+}
+
+.rentcar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: #0b1736;
+  white-space: nowrap;
+  transition: transform 0.3s ease;
+}
+
+.rentcar-logo:hover {
+  transform: scale(1.03);
+}
+
+/* =========================
+   MENU DESKTOP
+========================= */
+
+.rent-desktop-menu {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+}
+
+.rent-desktop-menu button {
+  position: relative;
+  padding: 10px 0;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rent-desktop-menu button::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: #0055ff;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.rent-desktop-menu button:hover {
+  color: #0055ff;
+}
+
+.rent-desktop-menu button:hover::after {
+  width: 100%;
+}
+
+/* =========================
+   AZIONI
+========================= */
+
+.rent-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* LINGUE */
+
+.rent-language {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #0b1736;
+}
+
+.rent-language select {
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0b1736;
+  cursor: pointer;
+  padding: 5px 0;
+}
+
+.rent-language:hover,
+.rent-language select:hover {
+  color: #0055ff;
+}
+
+/* LOGIN */
+
+.rent-login {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 0;
+}
+
+.rent-navbar .rent-login:hover {
+  color: #0055ff;
+}
+
+/* RICERCA */
+
+.rent-navbar .rent-search {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #0055ff;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rent-navbar .rent-search:hover {
+  background: #003dcc;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 85, 255, 0.25);
+}
+
+/* =========================
+   MENU MOBILE
+========================= */
+
+.rent-menu-toggle,
+.rent-mobile-menu {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .rent-desktop-menu,
+  .rent-login {
+    display: none;
+  }
+
+  .rent-navbar-inner {
+    min-height: 72px;
+    padding: 0 4%;
+    gap: 12px;
+  }
+
+  .rent-nav-actions {
+    gap: 15px;
+  }
+
+  .rent-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+  }
+
+  .rent-mobile-menu {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 5% 22px;
+    background: white;
+    border-top: 1px solid #edf1f7;
+  }
+
+  .rent-mobile-menu button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 0;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 1px solid #edf1f7;
+  }
+
+  .rent-mobile-menu button:hover {
+    color: #0055ff;
+  }
+}
+
+@media (max-width: 550px) {
+  .rentcar-logo {
+    font-size: 23px;
+    gap: 4px;
+  }
+
+  .rentcar-logo svg {
+    width: 42px;
+  }
+
+  .rent-nav-actions {
+    gap: 10px;
+  }
+
+  .rent-navbar .rent-search {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .rent-language svg {
+    display: none;
+  }
+}

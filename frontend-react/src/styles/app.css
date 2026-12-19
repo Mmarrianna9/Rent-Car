@@ -1,71 +1,339 @@
 @import "tailwindcss";
 
+/* =========================
+   PALETTE RENT-CAR
+========================= */
+
 :root {
-  --antracite: #1a1a1b;
-  --bronzo: #d4a373;
-  --crema: #fefae0;
-  --terra: #bc6c25;
+  --primary: #0055ff;
+  --primary-dark: #003dcc;
+  --primary-light: #edf4ff;
+
+  --navy: #0b1736;
+  --text: #334155;
+  --text-light: #64748b;
+
+  --white: #ffffff;
+  --background: #f5f7fa;
+  --border: #e2e8f0;
+
+  --shadow-sm: 0 4px 12px rgba(11, 23, 54, 0.06);
+  --shadow-md: 0 10px 30px rgba(11, 23, 54, 0.1);
+  --shadow-lg: 0 20px 50px rgba(11, 23, 54, 0.15);
+
+  --radius: 16px;
+  --transition: all 0.3s ease;
+
+  /* Compatibilità con i vecchi componenti */
+  --antracite: var(--navy);
+  --bronzo: var(--primary);
+  --crema: var(--white);
+  --terra: var(--primary-dark);
 }
 
-/* NAVBAR ULTRA-SOTTILE */
-.nav-elite {
-  background-color: var(--antracite);
-  color: var(--crema);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 40px; /* Tolto il padding verticale */
-  height: 50px;    /* Altezza fissa molto bassa */
-  border-bottom: 1px solid var(--bronzo);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+/* =========================
+   IMPOSTAZIONI GENERALI
+========================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-/* CAROUSEL FULL WIDTH */
-.carousel-container {
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--white);
+  color: var(--navy);
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: #dbeafe;
+  color: var(--navy);
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+}
+
+/* =========================
+   CONTENITORE GENERALE
+========================= */
+
+.rent-container {
   width: 100%;
-  height: 500px; /* Altezza del carosello */
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+/* =========================
+   TITOLI
+========================= */
+
+.section-title {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+  color: var(--navy);
+  margin: 0 0 16px;
+}
+
+.section-description {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-light);
+  max-width: 650px;
+}
+
+/* =========================
+   PULSANTI
+========================= */
+
+.rent-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 28px;
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.rent-btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 85, 255, 0.25);
+}
+
+.rent-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.rent-btn-secondary:hover {
+  background: var(--primary-light);
+}
+
+/* =========================
+   HERO CAROUSEL
+========================= */
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: clamp(450px, 65vh, 700px);
   overflow: hidden;
-  background-color: var(--antracite);
+  background-color: var(--navy);
 }
 
 .carousel-img {
   width: 100%;
-  height: 500px;
-  object-fit: cover; /* L'immagine riempie lo spazio senza schiacciarsi */
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
-/* Overlay scuro sull'immagine per far risaltare il testo */
 .carousel-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.7));
+  inset: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
+  padding: 0 7%;
   color: white;
-}
-.vehicle-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.15) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(11, 23, 54, 0.72) 0%,
+    rgba(11, 23, 54, 0.35) 45%,
+    rgba(11, 23, 54, 0.05) 100%
+  );
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+/* =========================
+   SCHEDE AUTOMOBILI
+========================= */
+
+.vehicle-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
 }
+
+.vehicle-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.vehicle-card img {
+  transition: transform 0.5s ease;
+}
+
+.vehicle-card:hover img {
+  transform: scale(1.04);
+}
+
+/* =========================
+   ANIMAZIONI
+========================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes slideUp {
   from {
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+
+@media (max-width: 1024px) {
+  .rent-container {
+    padding: 0 4%;
+  }
+
+  .carousel-container {
+    height: 500px;
+  }
+}
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 72px;
+  }
+
+  .carousel-container {
+    height: 460px;
+  }
+
+  .carousel-overlay {
+    padding: 0 6%;
+    background: linear-gradient(
+      0deg,
+      rgba(11, 23, 54, 0.8),
+      rgba(11, 23, 54, 0.15)
+    );
+  }
+
+  .section-title {
+    letter-spacing: -0.8px;
+  }
+
+  .section-description {
+    font-size: 15px;
+  }
+
+  .rent-btn-primary,
+  .rent-btn-secondary {
+    font-size: 15px;
+    padding: 14px 22px;
+  }
+}
+
+/* =========================
+   ACCESSIBILITÀ
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

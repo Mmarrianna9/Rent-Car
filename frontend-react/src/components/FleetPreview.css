@@ -1,0 +1,30 @@
+.rf { position:relative; width:min(88%,1340px); margin:-42px auto 72px; color:#0b1736 }
+.rf button { color:#004ad9; font-weight:600 }
+.rf-bar { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) auto; align-items:center; gap:20px; background:white; padding:22px 26px; border-radius:22px; box-shadow:0 10px 32px #10234822 }
+.rf-bar label { display:flex; gap:14px; align-items:center; border-right:1px solid #dfe5ef; padding-right:20px; font-size:15px; font-weight:650 }
+.rf-bar svg { flex:none }
+.rf-bar span { min-width:0; flex:1 }
+.rf-bar select,.rf-bar input { display:block; width:100%; margin-top:4px; background:white; color:#526179; font-size:16px; font-weight:400; border:none }
+.rf-bar input::placeholder { color:#526179 }
+.rf-bar .rf-submit { display:flex; align-items:center; justify-content:center; gap:10px; padding:17px 30px; background:#004fe8; color:white; border-radius:12px; border:0 }
+.rf-submit:hover { background:#003bb8 }
+.rf-submit:disabled { opacity:.65; cursor:default }
+.rf-heading { display:flex; flex-wrap:wrap; gap:18px; align-items:center; margin:48px 0 24px }
+.rf-heading h2 { font-size:clamp(28px,3vw,42px); letter-spacing:-.04em; font-weight:750; margin:0 auto 0 0; scroll-margin-top:16px }
+.rf-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px }
+.rf .rf-card { text-align:left; overflow:hidden; background:white; border:1px solid #dde4ee; border-radius:18px; padding:0; transition:box-shadow .2s }
+.rf-card:hover { box-shadow:0 8px 26px #10234820 }
+.rf-card img { width:100%; aspect-ratio:1.75; object-fit:cover }
+.rf-card strong { display:block; margin:20px 20px 6px; color:#0b1736; font-size:21px }
+.rf-card span { display:flex; justify-content:space-between; margin:0 20px 20px }
+@media(max-width:1000px){
+  .rf { margin-top:-18px }
+  .rf-bar,.rf-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .rf-bar label { border:none; padding:0 }
+}
+@media(max-width:650px){
+  .rf-bar,.rf-grid { grid-template-columns:1fr }
+  .rf-bar { padding:20px; gap:14px }
+  .rf-bar label { border-bottom:1px solid #edf1f8; padding-bottom:10px }
+  .rf-heading { margin-top:32px }
+}
